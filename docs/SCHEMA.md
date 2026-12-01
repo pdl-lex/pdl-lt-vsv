@@ -13,7 +13,7 @@ Zwei Beispiel-Bundles liegen bei:
 
 | Feld | Typ | Zweck |
 |---|---|---|
-| `meta` | object | Name, Beschreibung, optional `source` (Herkunft: Korpus, Zitation, Lizenz — im Explorer als „Quelle" angezeigt), `vector_dim`, optional `eig_p` (PPMI-SVD: Gewichtung der Zeilenvektoren U·S^p), optional `method` (Kurzname des Verfahrens, z.B. „PPMI-SVD“; Statuszeile), Projektionsverfahren, erklärte Varianz (s.u.), optional `neighbor_space` (Suchraum für Nachbarabfragen, s.u.) |
+| `meta` | object | Name, Beschreibung, optional `source` (Herkunft: Korpus, Zitation, Lizenz — im Explorer als „Quelle" angezeigt), `vector_dim`, optional `eig_p` (PPMI-SVD: Gewichtung der Zeilenvektoren U·S^p), optional `method` (Kurzname des Verfahrens, z.B. „PPMI-SVD“; Statuszeile), Projektionsverfahren, erklärte Varianz (s.u.), optional `neighbor_space` (Suchraum für Nachbarabfragen, s.u.), optional `min_reliable_freq` (h\*: kleinste `freq` einer Zelle Zielwort × Zeitscheibe, ab der sie als zuverlässig gilt; in der Pipeline per Split-half gemessen, Vorgabe der Seite „Frequenzkontrolle“) |
 | `facets_schema` | array | Deklariert die Facetten-Achsen (Publikation, Region, Sprecher …) |
 | `entities` | array | Die Zielwörter (das, was sich über die Zeit bewegt) |
 | `time_slices` | array | Zeitscheiben in Reihenfolge (`index`) |

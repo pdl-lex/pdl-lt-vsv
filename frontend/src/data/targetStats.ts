@@ -7,9 +7,10 @@
  * - **Häufigkeit**: Summe von `freq` über alle Zeitscheiben.
  *
  * Fehlt ein Aggregat, zählt die Zelle als unbelegt (`freq` 0) — wie überall im
- * Tool (siehe `model.ts`, Pfadlinien).
+ * Tool (siehe `model.ts`, Pfadlinien). Zellen, die die Frequenzkontrolle
+ * ausgeblendet hat, zählen mit ihrem ursprünglichen `freq` (`rawFreqOf`).
  */
-import type { IndexedBundle } from "./model";
+import { rawFreqOf, type IndexedBundle } from "./model";
 
 export interface TargetStat {
   id: string;
@@ -36,7 +37,7 @@ export interface Summary {
 
 export function targetStats(idx: IndexedBundle): TargetStat[] {
   return idx.tracks.map((t, colorIndex) => {
-    const freqs = Array.from({ length: idx.sliceCount }, (_, i) => Math.max(0, t.samples[i]?.freq ?? 0));
+    const freqs = Array.from({ length: idx.sliceCount }, (_, i) => Math.max(0, rawFreqOf(t.samples[i])));
     return {
       id: t.entity.id,
       label: t.entity.label ?? t.entity.id,

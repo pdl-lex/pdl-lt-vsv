@@ -17,6 +17,7 @@ import { InfoMain } from "./info";
 import { GlossarMain } from "./glossar";
 import { DatenConfig, DatenMain } from "./daten";
 import { ZielwoerterMain } from "./zielwoerter";
+import { FrequenzkontrolleConfig, FrequenzkontrolleMain } from "./frequenzkontrolle";
 import { WortraumConfig, WortraumFooter, WortraumMain } from "./wortraum";
 import { MatrizenConfig, MatrizenMain } from "./matrizen";
 import { DriftConfig, DriftMain } from "./drift";
@@ -81,6 +82,18 @@ export const MODULES: ModuleDef[] = [
     title: "Zielwörter",
     description: "Belegung und Häufigkeit je Zielwort, mit Verlauf über die Zeitscheiben.",
     Main: ZielwoerterMain,
+  },
+  {
+    id: "frequenzkontrolle",
+    label: "Frequenzkontrolle",
+    group: "Daten",
+    icon: "chart",
+    eyebrow: "Daten",
+    title: "Frequenzkontrolle",
+    description:
+      "Ab wie vielen Belegen eine Zelle zuverlässig ist (h*), und welche Zielwörter mangels Abdeckung herausfallen. Gilt in allen Modulen.",
+    Config: FrequenzkontrolleConfig,
+    Main: FrequenzkontrolleMain,
   },
   {
     id: "nachbarfilter",

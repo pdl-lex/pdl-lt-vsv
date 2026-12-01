@@ -39,6 +39,10 @@ interface VizState {
   // Auswahl
   selectedEntityIds: Set<string>;
   activeEntityId: string | null; // dessen Nachbarn werden eingeblendet
+  /** Ausschlussliste der Seite „Frequenzkontrolle“: diese Zielwörter lassen
+   * sich nicht einblenden. Gepflegt (und je Bundle gespeichert) von
+   * `state/frequencyControl.ts`; hier nur, weil die Auswahl hier lebt. */
+  excludedEntityIds: Set<string>;
 
   /** Wie viele der vorberechneten Nachbarn gezeigt werden — in der Liste des
    * Nachbarn-Panels wie als Punkte im Raum. Der einzige Knopf: Auswahl und
@@ -69,6 +73,8 @@ interface VizState {
   toggleEntity: (id: string) => void;
   /** Alle Zielwörter ein- (`true`) bzw. ausblenden (`false`). */
   setAllEntities: (selected: boolean) => void;
+  /** Ausschlussliste setzen; ausgeschlossene Wörter verlassen die Auswahl. */
+  setExcludedEntities: (ids: Set<string>) => void;
   setNeighborK: (k: number) => void;
   toggleCluster: (cluster: string) => void;
   setHideTargetAnchors: (hide: boolean) => void;
@@ -90,6 +96,8 @@ function applyLoaded(loaded: LoadedBundle) {
     sliceT: Math.max(0, indexed.sliceCount - 1),
     selectedEntityIds: new Set(entityIds),
     activeEntityId: entityIds[0] ?? null,
+    // Die Frequenzkontrolle setzt ihre Liste für das neue Bundle gleich danach.
+    excludedEntityIds: new Set<string>(),
     // Frisches Bundle: zurück auf Aggregiert, keine Filter.
     viewMode: "aggregat" as ViewMode,
     facetFilters: {} as Record<string, Set<string>>,
@@ -115,6 +123,7 @@ export const useViz = create<VizState>((set, get) => ({
   sliceT: 0,
   selectedEntityIds: new Set(),
   activeEntityId: null,
+  excludedEntityIds: new Set(),
   neighborK: NEIGHBOR_K_DEFAULT,
   hiddenClusters: new Set(),
   hideTargetAnchors: true,
@@ -159,7 +168,8 @@ export const useViz = create<VizState>((set, get) => ({
     set((s) => {
       const next = new Set(s.selectedEntityIds);
       if (next.has(id)) next.delete(id);
-      else next.add(id);
+      else if (!s.excludedEntityIds.has(id)) next.add(id);
+      else return {};
       // Das aktive Zielwort (Overlay „Zielwort“) bleibt immer ein eingeblendetes:
       // wird es ausgeblendet, rückt das erste verbliebene nach.
       let active = s.activeEntityId;
@@ -170,10 +180,23 @@ export const useViz = create<VizState>((set, get) => ({
     }),
   setAllEntities: (selected) =>
     set((s) => {
-      const ids = s.indexed?.tracks.map((t) => t.entity.id) ?? [];
+      const ids = (s.indexed?.tracks.map((t) => t.entity.id) ?? []).filter(
+        (id) => !s.excludedEntityIds.has(id),
+      );
       if (!selected) return { selectedEntityIds: new Set<string>(), activeEntityId: null };
       // Aktives Zielwort behalten, sonst (keins aktiv) das erste nehmen.
       return { selectedEntityIds: new Set(ids), activeEntityId: s.activeEntityId ?? ids[0] ?? null };
+    }),
+  setExcludedEntities: (ids) =>
+    set((s) => {
+      // Wieder zugelassene Wörter erscheinen nicht von selbst; das entscheidet
+      // die Auswahl (Zielwort-Liste der Module).
+      const selected = new Set([...s.selectedEntityIds].filter((id) => !ids.has(id)));
+      let active = s.activeEntityId;
+      if (active !== null && ids.has(active)) {
+        active = s.indexed?.tracks.find((t) => selected.has(t.entity.id))?.entity.id ?? null;
+      }
+      return { excludedEntityIds: ids, selectedEntityIds: selected, activeEntityId: active };
     }),
 
   setViewMode: (mode) => set({ viewMode: mode }),

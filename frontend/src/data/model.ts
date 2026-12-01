@@ -25,6 +25,9 @@ export interface TrackSample {
    * warum fehlend nicht "schlecht" heißen darf. */
   kontrast: number | null;
   generik: number | null;
+  /** Nur gesetzt, wenn die Frequenzkontrolle die Zelle ausgeblendet hat
+   * (`withFreqThreshold`): der ursprüngliche `freq`; `freq` ist dann 0. */
+  rawFreq?: number;
 }
 
 /** Aggregat-Trajektorie einer Entity über die Zeitscheiben. */
@@ -637,4 +640,44 @@ export function entityFreqAt(
   if (!entityId) return 0;
   const track = idx.tracks.find((t) => t.entity.id === entityId);
   return track?.samples[sliceIndex]?.freq ?? 0;
+}
+
+// ---------------------------------------------------------------------------
+// Frequenzkontrolle (Seite „Frequenzkontrolle“)
+// ---------------------------------------------------------------------------
+
+/** Ursprüngliche Trefferzahl eines Samples, auch wenn es ausgeblendet ist. */
+export function rawFreqOf(s: TrackSample | undefined): number {
+  return s ? (s.rawFreq ?? s.freq) : 0;
+}
+
+/**
+ * Aggregat-Zellen mit `0 < freq < minFreq` als unbelegt behandeln (`freq` 0,
+ * Original in `rawFreq`); `minFreq` null stellt alle Zellen wieder her.
+ *
+ * Bewusst über `freq` 0: das ist bundleweit „kein Beleg“, und jede Ansicht
+ * kann damit schon umgehen (Lücken, Schraffur, unterbrochene Pfade). Records
+ * (Facetten) bleiben unverändert.
+ */
+export function withFreqThreshold(idx: IndexedBundle, minFreq: number | null): IndexedBundle {
+  let changed = false;
+  const tracks = idx.tracks.map((t) => {
+    let trackChanged = false;
+    const samples = t.samples.map((s) => {
+      if (!s) return s;
+      const raw = rawFreqOf(s);
+      const masked = minFreq != null && raw > 0 && raw < minFreq;
+      const freq = masked ? 0 : raw;
+      if (freq === s.freq && (masked ? s.rawFreq === raw : s.rawFreq === undefined)) return s;
+      trackChanged = true;
+      const next: TrackSample = { ...s, freq };
+      if (masked) next.rawFreq = raw;
+      else delete next.rawFreq;
+      return next;
+    });
+    if (!trackChanged) return t;
+    changed = true;
+    return { ...t, samples, segments: buildSegments(samples) };
+  });
+  return changed ? { ...idx, tracks } : idx;
 }

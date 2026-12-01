@@ -157,6 +157,28 @@ export function sequentialColor(t: number, mode: Mode): string {
   return mix(steps[i], steps[i + 1], pos - i);
 }
 
+/** Neutrale Grau-Rampe für Werte, die zwar belegt, aber unter einer
+ * Verlässlichkeitsschwelle liegen (Frequenzkontrolle): bewusst farblos, damit
+ * sie neben der Sequential-Rampe als „unsicher" und nicht als „wenig" lesen.
+ * `t` ∈ [0,1], 0 = wenig. */
+export function neutralColor(t: number, mode: Mode): string {
+  const clamped = Number.isFinite(t) ? Math.max(0, Math.min(1, t)) : 0;
+  return mix(INK[mode].grid, INK[mode].muted, clamped);
+}
+
+/** Ausgewogenheit eines Paars (Frequenzkontrolle): `t` ∈ [0,1], 0 = beide
+ * Zellen gleich belegt (gut, grün), 1 = stark ungleich (schlecht, orange).
+ * Über einen hellen Mittelton, damit „mittel" nicht als Mischfarbe verschwimmt. */
+const BALANCE_STOPS: Record<Mode, [string, string, string]> = {
+  light: ["#2d8159", "#e8dfb4", "#c8571f"],
+  dark: ["#4ea87b", "#5c5638", "#e07a3f"],
+};
+export function balanceColor(t: number, mode: Mode): string {
+  const [good, mid, bad] = BALANCE_STOPS[mode];
+  const c = Number.isFinite(t) ? Math.max(0, Math.min(1, t)) : 0;
+  return c < 0.5 ? mix(good, mid, c * 2) : mix(mid, bad, (c - 0.5) * 2);
+}
+
 /** Farbe der Schraffur für „kein Beleg" (freq==0 / kein Vektor). Bewusst ein
  * neutraler Linienton, keine Rampenstufe – „keine Daten" ist kein kleiner Wert. */
 export const MASK: Record<Mode, { ink: string; ground: string }> = {

@@ -134,6 +134,23 @@ const GROUPS: Group[] = [
         ),
       },
       {
+        term: "Zuverlässigkeitsschwelle",
+        aka: ["h*", "min_reliable_freq", "zuverlässige Zelle", "zuverlässiges Paar", "verwertbares Paar", "Frequenzkontrolle"],
+        scope: ["Zielwörter", "Zellen"],
+        variable: "meta.min_reliable_freq",
+        caveat: "je Korpus, Raster und Modell neu zu messen",
+        text: (
+          <>
+            Die kleinste Frequenz, ab der der Vektor einer Zelle von den anderen Zeitscheiben
+            desselben Worts unterscheidbar ist; gemessen in der Pipeline per Split-half (Bundestag,
+            Halbjahre: 30). Ein Paar benachbarter Zeitscheiben ist zuverlässig, wenn beide Zellen die
+            Schwelle erreichen; verwertbar, wenn zudem die größere Frequenz höchstens X-mal so groß ist
+            wie die kleinere (ungleich belegte Paare verzerren die Drift). Wiedererkennbar heißt nicht rauschfrei: auch darüber enthält die
+            Drift noch einen Anteil Zufall. Eingestellt auf der Seite „Frequenzkontrolle“.
+          </>
+        ),
+      },
+      {
         term: "Belegung (Kontextwort)",
         aka: ["Mindestbelegung", "n_target_slices"],
         scope: ["Kontextwörter", "Anker", "Nachbarn"],

@@ -52,6 +52,11 @@ export const metaSchema = z
     // Stufe 1 (rohe Matrix → k, unzentrierte SVD): erklärter Anteil der
     // Frobenius-Norm — eine andere Rechnung als oben, nicht "Varianz".
     explained_frobenius_ratio_k: z.number().min(0).max(1).optional(),
+    // Frequenzkontrolle: kleinste Trefferzahl (freq) einer Zelle Zielwort ×
+    // Zeitscheibe, ab der sie als zuverlässig gilt (h*, in der Pipeline per
+    // Split-half gemessen; Readme Frequency Control 4.1). Fehlt sie, nimmt die
+    // Seite „Frequenzkontrolle" eine nicht gemessene Vorgabe.
+    min_reliable_freq: z.number().positive().optional(),
   })
   .passthrough();
 

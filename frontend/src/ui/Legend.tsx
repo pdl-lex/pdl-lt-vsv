@@ -12,14 +12,18 @@ import { useMode } from "../viz/useMode";
 import { clusterColor, entityColor } from "../viz/theme";
 
 export function TargetWords() {
-  const { indexed, selectedEntityIds, activeEntityId, toggleEntity, setActiveEntity, setAllEntities } =
-    useVizPick(
-      "indexed", "selectedEntityIds", "activeEntityId", "toggleEntity", "setActiveEntity", "setAllEntities",
-    );
+  const {
+    indexed, selectedEntityIds, activeEntityId, excludedEntityIds, toggleEntity, setActiveEntity, setAllEntities,
+  } = useVizPick(
+    "indexed", "selectedEntityIds", "activeEntityId", "excludedEntityIds", "toggleEntity", "setActiveEntity",
+    "setAllEntities",
+  );
   const mode = useMode();
   if (!indexed) return null;
 
-  const allSelected = indexed.tracks.every((t) => selectedEntityIds.has(t.entity.id));
+  const allSelected = indexed.tracks.every(
+    (t) => selectedEntityIds.has(t.entity.id) || excludedEntityIds.has(t.entity.id),
+  );
   const noneSelected = selectedEntityIds.size === 0;
 
   return (
@@ -39,6 +43,22 @@ export function TargetWords() {
         const color = entityColor(i, mode);
         const selected = selectedEntityIds.has(id);
         const active = id === activeEntityId;
+        const excluded = excludedEntityIds.has(id);
+        if (excluded) {
+          return (
+            <div
+              key={id}
+              className="words__row words__row--excluded"
+              title="Auf der Seite „Frequenzkontrolle“ ausgeschlossen"
+            >
+              <input type="checkbox" className="words__check" checked={false} disabled aria-label={`${t.entity.label ?? id} ausgeschlossen`} />
+              <span className="words__entity">
+                <span className="swatch" style={{ background: color, opacity: 0.3 }} />
+                <span className="words__label words__label--excluded">{t.entity.label ?? id}</span>
+              </span>
+            </div>
+          );
+        }
         return (
           <div key={id} className={`words__row ${active ? "words__row--active" : ""}`}>
             <input
