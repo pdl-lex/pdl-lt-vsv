@@ -215,7 +215,7 @@ export const neighborsSchema = z.record(
 
 export const bundleSchema = z
   .object({
-    meta: metaSchema.default({}),
+    meta: metaSchema.prefault({}),
     facets_schema: z.array(facetSchema).default([]),
     entities: z.array(entitySchema).default([]),
     time_slices: z.array(timeSliceSchema).min(1, "time_slices darf nicht leer sein"),
