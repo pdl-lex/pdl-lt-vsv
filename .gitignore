@@ -35,3 +35,7 @@ backend/bundles/
 
 # TypeScript-Build-Cache
 *.tsbuildinfo
+
+# Local working files (Claude, notes, secrets, editor) - never versioned
+internal/
+.env
