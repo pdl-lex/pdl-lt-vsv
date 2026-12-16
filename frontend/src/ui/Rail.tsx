@@ -3,7 +3,7 @@
  * eingeklappt 56px als Icon-Glyphen je Gruppe, ausgeklappt 248px als
  * Hover-Flyout oder — per Pin — inline angeheftet.
  *
- * Anders als in der Referenz-Umsetzung (sg-predict_v2, Inline-Styles) laufen die
+ * Anders als in der Referenz-Umsetzung (sgpredict, Inline-Styles) laufen die
  * Stile hier über Klassen in `index.css`, wie im restlichen VSV.
  *
  * Unten sitzt, getrennt von den Werkzeugen, das Info-Icon (wie im
