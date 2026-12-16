@@ -2,6 +2,7 @@
   "name": "pdl-lt-vsv-frontend",
   "private": true,
   "version": "0.2.0",
+  "license": "CC-BY-4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

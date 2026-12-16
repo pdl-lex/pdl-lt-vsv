@@ -378,6 +378,6 @@ Bundles nach `../pdl-lt-vsv/backend/bundles/`.
 
 ## Lizenz
 
-Quellcode und Dokumentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), siehe
-[`LICENSE`](LICENSE). Für die Datensätze gilt die Lizenz ihrer Quelle
-(`meta.source` im Bundle).
+Quellcode und Dokumentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+© 2026 Wolfgang Huang, Bayerische Akademie der Wissenschaften.
+Ausnahmen (Daten, Logo, Fremdkomponenten) stehen in [`LICENSE`](LICENSE).

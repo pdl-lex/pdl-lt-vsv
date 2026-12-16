@@ -5,8 +5,13 @@ Der Quellcode und die Dokumentation in diesem Repository stehen unter der
 Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 
-Nicht erfasst sind die Datensätze (Bundles), die nicht im Repository liegen;
-für sie gilt die Lizenz ihrer jeweiligen Quelle (siehe meta.source im Bundle).
+Nicht erfasst sind:
+- das LexoTerm-Logo (frontend/public/lexoterm_logo.svg,
+  frontend/public/favicon.ico), das Zeichen des Projekts;
+- die Datensätze (Bundles), die nicht im Repository liegen; für sie gilt die
+  Lizenz ihrer jeweiligen Quelle (siehe meta.source im Bundle);
+- die Testdaten in frontend/src/test/fixtures/, soweit sie aus Korpusdaten
+  stammen; für sie gilt die Lizenz des Korpus.
 
 Der vollständige Lizenztext folgt.
 

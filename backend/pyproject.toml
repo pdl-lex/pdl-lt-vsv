@@ -1,6 +1,7 @@
 [project]
 name = "pdl-lt-vsv-backend"
 version = "0.2.0"
+license = "CC-BY-4.0"
 description = "Serving-Layer für diachrone Vektor-Bundles (FastAPI)."
 requires-python = ">=3.11"
 dependencies = [
@@ -24,7 +25,7 @@ testpaths = ["tests"]
 # Start: uvicorn app.main:app --reload  (aus dem backend/-Verzeichnis)
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
