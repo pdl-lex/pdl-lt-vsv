@@ -163,6 +163,42 @@ button, input, select, textarea { font-family: inherit; }
   border-radius: var(--lt-r-sm); color: var(--lt-fg-2); cursor: pointer;
 }
 .hdr__iconbtn:hover { color: var(--lt-fg-1); border-color: var(--lt-line-2); }
+.hdr__cmdk {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; margin-right: 8px;
+  background: var(--lt-bg-1); border: 1px solid var(--lt-line-1);
+  border-radius: var(--lt-r-sm); color: var(--lt-fg-3); cursor: pointer;
+}
+.hdr__cmdk:hover { color: var(--lt-fg-1); border-color: var(--lt-line-2); }
+
+/* Befehlspalette (Strg+K) */
+.cmdk {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(8, 12, 10, 0.42); backdrop-filter: blur(1.5px);
+  display: flex; justify-content: center; align-items: flex-start; padding-top: 10vh;
+}
+.cmdk__panel {
+  width: min(580px, 92vw); background: var(--lt-bg-0);
+  border: 1px solid var(--lt-line-2); border-radius: var(--lt-r-md);
+  box-shadow: var(--lt-shadow-pop); overflow: hidden;
+}
+.cmdk__search {
+  display: flex; align-items: center; gap: 9px; padding: 11px 13px;
+  border-bottom: 1px solid var(--lt-line-1); color: var(--lt-fg-3);
+}
+.cmdk__search input {
+  flex: 1; border: 0; outline: none; background: transparent;
+  font: inherit; font-size: 14px; color: var(--lt-fg-1);
+}
+.cmdk__list { max-height: 50vh; overflow-y: auto; padding: 6px; }
+.cmdk__group { padding: 8px 8px 4px; }
+.cmdk__empty { padding: 14px; font-size: 12.5px; color: var(--lt-fg-3); }
+.cmdk__item {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  padding: 7px 9px; border: 0; border-radius: var(--lt-r-sm);
+  background: transparent; color: var(--lt-fg-1);
+  font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+}
+.cmdk__item--active { background: var(--lt-primary-soft); color: var(--lt-primary); }
 
 /* ── Konfigurator-Spalte ──────────────────────────────────────────────────── */
 .cfg {
@@ -530,6 +566,7 @@ button, input, select, textarea { font-family: inherit; }
 .status__k { color: var(--lt-fg-4); }
 .status__v { overflow: hidden; text-overflow: ellipsis; }
 .status__spacer { flex: 1; }
+.status__version { padding: 0 10px; color: var(--lt-fg-4); border-left: 1px solid var(--lt-line-1); }
 
 /* ── Dokument-Hauptbereich (Module ohne Canvas) ───────────────────────────── */
 .pane {

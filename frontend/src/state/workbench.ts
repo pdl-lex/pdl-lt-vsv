@@ -28,6 +28,9 @@ interface WorkbenchState {
   /** Info-Seite öffnen bzw. schließen (zurück zum vorigen Modul). */
   toggleInfo: () => void;
   setRailPinned: (pinned: boolean) => void;
+  /** Befehlspalette (Strg+K) offen. */
+  paletteOpen: boolean;
+  setPaletteOpen: (open: boolean) => void;
 }
 
 export const INFO_ID = "info";
@@ -37,6 +40,8 @@ export const useWorkbench = create<WorkbenchState>((set) => ({
   activeId: "einfuehrung",
   beforeInfoId: "einfuehrung",
   railPinned: initialPinned(),
+  paletteOpen: false,
+  setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
   setActiveId: (id) => set({ activeId: id }),
   toggleInfo: () =>
     set((s) =>

@@ -1,14 +1,11 @@
 /**
  * Statuszeile (LexoTerm `grid-area: stat`): Mono-Kennzahlen zum geladenen
  * Datensatz — Quelle, Wort-/Scheibenzahl, Verfahren/Dimension, aktuelle Scheibe —
- * und rechtsbündig die App-Version.
+ * und rechtsbündig die App-Version (aus package.json).
  * Reiner Statusanzeiger, keine Interaktion.
  */
 import type { ReactNode } from "react";
 import { useViz, useVizPick } from "../state/store";
-
-/** Von Hand gepflegt, erscheint rechts in der Statuszeile. */
-const APP_VERSION = "0.2";
 
 function Item({ dot, k, v, title }: { dot?: string; k?: string; v: ReactNode; title?: string }) {
   return (
@@ -34,7 +31,7 @@ export function StatusBar() {
         />
         {listError && <Item dot="var(--lt-warn)" k="Backend:" v={listError} />}
         <span className="status__spacer" />
-        <Item k="Version:" v={APP_VERSION} />
+        <span className="status__version">v{__APP_VERSION__}</span>
       </footer>
     );
   }
@@ -62,7 +59,7 @@ export function StatusBar() {
       <Item k="dim:" v={meta.vector_dim ?? "?"} />
       <Item k="Scheibe:" v={slice?.label ?? slice?.id ?? "—"} />
       <span className="status__spacer" />
-      <Item k="Version:" v={APP_VERSION} />
+      <span className="status__version">v{__APP_VERSION__}</span>
     </footer>
   );
 }

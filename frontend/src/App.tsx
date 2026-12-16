@@ -11,6 +11,7 @@ import { useEffect } from "react";
 import { useVizPick } from "./state/store";
 import { useWorkbench } from "./state/workbench";
 import { moduleById } from "./modules/registry";
+import { CommandPalette } from "./ui/CommandPalette";
 import { FilterBanner } from "./ui/FilterBanner";
 import { Header } from "./ui/Header";
 import { Rail } from "./ui/Rail";
@@ -20,6 +21,8 @@ export default function App() {
   const { error, loadList } = useVizPick("error", "loadList");
   const activeId = useWorkbench((s) => s.activeId);
   const railPinned = useWorkbench((s) => s.railPinned);
+  const paletteOpen = useWorkbench((s) => s.paletteOpen);
+  const setPaletteOpen = useWorkbench((s) => s.setPaletteOpen);
   const mod = moduleById(activeId);
 
   // Bundle-Liste beim Start holen (öffnet das erste Bundle), unabhängig davon,
@@ -27,6 +30,18 @@ export default function App() {
   useEffect(() => {
     void loadList();
   }, [loadList]);
+
+  // Strg+K (macOS: ⌘K) öffnet und schließt die Befehlspalette, überall in der App.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen(!useWorkbench.getState().paletteOpen);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [setPaletteOpen]);
 
   return (
     <div
@@ -74,6 +89,7 @@ export default function App() {
       )}
 
       <StatusBar />
+      {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} />}
     </div>
   );
 }

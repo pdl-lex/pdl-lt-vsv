@@ -1,6 +1,6 @@
 /**
  * Kopfzeile im LexoTerm-Werkzeug-Look: Logo + Brotkrümel (Plattform / Werkzeug /
- * aktives Modul / Datensatz) und rechts der Hell/Dunkel-Schalter. Die Navigation
+ * aktives Modul / Datensatz) und rechts Befehlspalette (Strg+K) und Hell/Dunkel-Schalter. Die Navigation
  * selbst sitzt in der Modul-Rail, hier steht nur, wo man gerade ist.
  */
 import { useViz } from "../state/store";
@@ -8,11 +8,13 @@ import { useTheme } from "../state/theme";
 import { useWorkbench } from "../state/workbench";
 import { moduleById } from "../modules/registry";
 import { Icon, Logo } from "../design/icons";
+import { kc } from "./CommandPalette";
 
 export function Header() {
   const indexed = useViz((s) => s.indexed);
   const { mode, toggle } = useTheme();
   const activeId = useWorkbench((s) => s.activeId);
+  const setPaletteOpen = useWorkbench((s) => s.setPaletteOpen);
   const dark = mode === "dark";
 
   return (
@@ -33,6 +35,16 @@ export function Header() {
       )}
 
       <span className="hdr__spacer" />
+
+      <button
+        type="button"
+        className="hdr__cmdk"
+        onClick={() => setPaletteOpen(true)}
+        title="Befehle"
+      >
+        <Icon name="command" size={12} />
+        <span className="lt-kbd">{kc("K")}</span>
+      </button>
 
       <button
         type="button"
